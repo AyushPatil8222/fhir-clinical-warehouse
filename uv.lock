@@ -245,15 +245,6 @@ wheels = [
 ]
 
 [[package]]
-name = "dbt"
-version = "2.0.20"
-source = { registry = "https://pypi.org/simple" }
-dependencies = [
-    { name = "mashumaro", extra = ["msgpack"] },
-]
-sdist = { url = "https://files.pythonhosted.org/packages/69/d2/bab77a03410ac5d42a6d119a3ca5c2e84fa7363620c84c87e0daa842c841/dbt-2.0.20.tar.gz", hash = "sha256:ed03b317835f0ea1cecaa2d48f9d8c911affe4d6e5ae24d3041a3a267bac0442", size = 3332, upload-time = "2026-12-15T00:16:12.273Z" }
-
-[[package]]
 name = "dbt-adapters"
 version = "1.25.0"
 source = { registry = "https://pypi.org/simple" }
@@ -438,7 +429,6 @@ name = "fhir-clinical-warehouse"
 version = "0.1.0"
 source = { editable = "." }
 dependencies = [
-    { name = "dbt" },
     { name = "dbt-duckdb" },
     { name = "duckdb" },
     { name = "fastapi" },
@@ -457,7 +447,6 @@ dev = [
 
 [package.metadata]
 requires-dist = [
-    { name = "dbt", specifier = "==2.0.20" },
     { name = "dbt-duckdb", specifier = "==1.12.0" },
     { name = "duckdb", specifier = "==2.0.1" },
     { name = "fastapi", specifier = ">=0.115.0" },

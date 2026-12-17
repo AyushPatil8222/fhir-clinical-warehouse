@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import duckdb
@@ -39,7 +40,16 @@ def gold_env(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> tuple[Path, Pat
     env["SILVER_DIR"] = silver_dir.resolve().as_posix()
     env["DBT_DUCKDB_PATH"] = gold_db.resolve().as_posix()
     subprocess.run(
-        ["dbt", "build", "--project-dir", "dbt", "--profiles-dir", "dbt"],
+        [
+            sys.executable,
+            "-m",
+            "dbt.cli.main",
+            "build",
+            "--project-dir",
+            "dbt",
+            "--profiles-dir",
+            "dbt",
+        ],
         cwd=repo_root,
         env=env,
         check=True,

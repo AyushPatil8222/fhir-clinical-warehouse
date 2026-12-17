@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import os
 import subprocess
+import sys
 from pathlib import Path
 
 import duckdb
@@ -25,7 +26,16 @@ def test_readmission_edge_cases(tmp_path: Path) -> None:
     env["DBT_DUCKDB_PATH"] = gold_db.resolve().as_posix()
 
     subprocess.run(
-        ["dbt", "build", "--project-dir", "dbt", "--profiles-dir", "dbt"],
+        [
+            sys.executable,
+            "-m",
+            "dbt.cli.main",
+            "build",
+            "--project-dir",
+            "dbt",
+            "--profiles-dir",
+            "dbt",
+        ],
         cwd=repo_root,
         env=env,
         check=True,

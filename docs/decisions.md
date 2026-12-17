@@ -6,11 +6,10 @@
 - **Context:** DuckDB 2.0.x database files cannot be opened by DuckDB 1.x or older clients, and `dbt` v2 / `dbt-duckdb` must share the exact same DuckDB engine version across Silver (`src/`), Gold (`dbt/`), and the FastAPI backend (`api/`).
 - **Verified Versions (`uv sync` & `dbt` smoke test):**
   - `duckdb`: `2.0.1`
-  - `dbt`: `2.0.20`
   - `dbt-duckdb`: `1.12.0`
   - `dbt-core`: `1.12.8`
   - **Smoke test:** `dbt debug` (`All checks passed!`, `Connection test: [OK connection ok]`) and `dbt run` on a trivial `select 1 as ok` view model (`PASS=1, ERROR=0`) both passed using `duckdb==2.0.1`.
-- **Decision:** Pin `duckdb==2.0.1`, `dbt==2.0.20`, and `dbt-duckdb==1.12.0` in `pyproject.toml` and commit `uv.lock`. All components (`bronze`/`silver`, `dbt`, `api`) run inside the same `uv`-managed environment using `duckdb==2.0.1`.
+- **Decision:** Pin `duckdb==2.0.1` and `dbt-duckdb==1.12.0` (which pulls `dbt-core==1.12.8`) in `pyproject.toml` and commit `uv.lock`. Do **not** co-install the separate `dbt==2.0.20` PyPI package alongside `dbt-core`, as both write into `site-packages/dbt/` and collide on Linux. All components (`bronze`/`silver`, `dbt`, `api`) run inside the same `uv`-managed environment using `duckdb==2.0.1`.
 
 ## ADR-002: Bulk FHIR NDJSON vs. Per-Patient Transaction Bundles for Bronze
 
