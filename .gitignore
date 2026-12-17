@@ -25,3 +25,7 @@ dbt/logs/
 # OS / IDE
 .DS_Store
 Thumbs.db
+
+# Node / Vite frontend
+node_modules/
+web/dist/
