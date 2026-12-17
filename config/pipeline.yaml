@@ -1,0 +1,31 @@
+synthea:
+  seed: 42
+  population: 1050
+  test_population: 10
+  ci_population: 5
+  jar_url: "https://github.com/synthetichealth/synthea/releases/download/master-branch-latest/synthea-with-dependencies.jar"
+
+paths:
+  synthea_jar: "tools/synthea-with-dependencies.jar"
+  synthea_properties: "config/synthea.properties"
+  bronze_raw: "data/bronze/raw"
+  bronze_manifest: "data/bronze/_manifest.json"
+  silver_dir: "data/silver"
+  silver_quarantine: "data/silver/_quarantine"
+  silver_quality_summary: "data/silver/_quality_summary.json"
+  noisy_bronze: "data/noisy_bronze"
+  noisy_silver: "data/noisy_silver"
+  gold_duckdb: "data/gold/warehouse.duckdb"
+  gold_parquet: "data/gold/parquet"
+  cloud_sample: "data/gold/cloud_sample"
+
+noise:
+  seed: 99
+  duplicate_patients: 3
+  duplicate_encounters: 5
+  null_id_observations: 4
+  bad_date_encounters: 5
+  orphan_patient_observations: 5
+  orphan_encounter_conditions: 4
+  missing_code_conditions: 3
+  invalid_numeric_observations: 4

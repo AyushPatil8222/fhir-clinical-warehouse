@@ -1,0 +1,60 @@
+name: CI
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+
+jobs:
+  backend-and-dbt:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up uv and Python 3.12
+        uses: astral-sh/setup-uv@v5
+        with:
+          python-version: "3.12"
+          enable-cache: true
+
+      - name: Install Python dependencies
+        run: uv sync --frozen
+
+      - name: Ruff lint and format check
+        run: |
+          uv run ruff check .
+          uv run ruff format --check .
+
+      - name: Install dbt packages
+        run: uv run dbt deps --project-dir dbt --profiles-dir dbt
+
+      - name: Run pytest (Silver, readmissions, noise, FastAPI TestClient)
+        run: uv run pytest -v
+
+      - name: Build and test dbt on 5-patient CI fixture
+        run: |
+          uv run python -m fhir_warehouse.silver --bronze-dir tests/fixtures/synthea_5pt --silver-dir /tmp/ci_silver
+          SILVER_DIR=/tmp/ci_silver DBT_DUCKDB_PATH=/tmp/ci_gold.duckdb uv run dbt build --project-dir dbt --profiles-dir dbt
+
+  frontend:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: web
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          cache: "npm"
+          cache-dependency-path: web/package-lock.json
+
+      - name: Install npm dependencies
+        run: npm ci
+
+      - name: ESLint
+        run: npm run lint
+
+      - name: Production build (static mode)
+        run: npm run build

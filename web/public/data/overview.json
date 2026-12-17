@@ -1,0 +1,17 @@
+{
+  "total_patients": 1175,
+  "deceased_patients": 125,
+  "total_encounters": 66721,
+  "inpatient_encounters": 934,
+  "eligible_discharges": 906,
+  "readmissions_30d": 26,
+  "transfers": 13,
+  "readmit_rate_pct": 2.87,
+  "total_observations": 803134,
+  "chronic_prevalence": {
+    "diabetes": 158,
+    "hypertension": 222,
+    "ckd": 92,
+    "copd": 33
+  }
+}

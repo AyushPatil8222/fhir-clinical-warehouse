@@ -1,0 +1,109 @@
+version: 2
+
+models:
+  - name: dim_patient
+    description: >
+      Patient dimension with age, age band, demographics, deceased status, and chronic disease
+      flags derived from approved SNOMED-CT Condition codes (excluding prediabetes 714628002
+      from diabetes).
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+      - name: age
+        tests:
+          - not_null
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                max_value: 140
+      - name: gender
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["male", "female", "other", "unknown"]
+      - name: has_diabetes
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: [true, false]
+                quote: false
+      - name: has_hypertension
+        tests: [not_null]
+      - name: has_ckd
+        tests: [not_null]
+      - name: has_copd
+        tests: [not_null]
+
+  - name: fct_encounters
+    description: >
+      Encounter fact table with length of stay and 30-day inpatient readmission metrics.
+      readmit_30d uses lead() partitioned by patient_id over inpatient (IMP) encounters only
+      and is true when the gap from discharge (end_ts) to next inpatient admission is 0 to 30 days.
+      is_readmit_eligible excludes: (1) non-inpatient or missing end_ts encounters,
+      (2) in-hospital deaths (deceased_date <= end_ts::date), (3) same-day inter-facility transfers
+      (<=24h to a different organization_id), and (4) right-censored discharges within 30 days
+      of the dataset end window.
+    columns:
+      - name: encounter_id
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_id
+      - name: class_code
+        tests:
+          - not_null
+          - accepted_values:
+              arguments:
+                values: ["IMP", "AMB", "EMER", "VR", "HH"]
+      - name: length_of_stay_days
+        tests:
+          - dbt_utils.accepted_range:
+              arguments:
+                min_value: 0
+                where: "length_of_stay_days is not null"
+      - name: is_readmit_eligible
+        tests: [not_null]
+      - name: readmit_30d
+        tests: [not_null]
+
+  - name: fct_observations
+    description: >
+      Observation fact table at the (observation_id, component_index) grain, preserving
+      LOINC code, display, numeric/string value, unit, and observation date.
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [observation_id, component_index]
+    columns:
+      - name: observation_key
+        tests: [unique, not_null]
+      - name: patient_id
+        tests:
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_id
+      - name: loinc_code
+        tests: [not_null]
+
+  - name: mart_chronic_care
+    description: >
+      Patient-level chronic-care mart combining chronic flags with latest HbA1c within the last
+      12 months (LOINC 4548-4), latest paired systolic/diastolic BP from the same observation_id
+      (8480-6 / 8462-4), latest BMI (39156-5), and latest eGFR (33914-3).
+    columns:
+      - name: patient_id
+        tests:
+          - unique
+          - not_null
+          - relationships:
+              arguments:
+                to: ref('dim_patient')
+                field: patient_id

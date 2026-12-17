@@ -1,0 +1,1 @@
+{"resourceType":"Procedure","id":"proc-1","status":"completed","code":{"coding":[{"system":"http://snomed.info/sct","code":"12345","display":"Inpatient care"}]},"subject":{"reference":"Patient/p-readmit"},"encounter":{"reference":"Encounter/enc-r1"},"performedPeriod":{"start":"2024-01-01T10:00:00Z","end":"2024-01-01T11:00:00Z"}}

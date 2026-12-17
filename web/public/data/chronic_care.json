@@ -1,0 +1,36 @@
+{
+  "diabetes_total": 158,
+  "diabetes_with_hba1c_12m": 104,
+  "diabetes_hba1c_gt_8": 0,
+  "pct_hba1c_gt_8": 0.0,
+  "bp_cohort_total": 266,
+  "bp_controlled_count": 196,
+  "pct_bp_controlled": 73.68,
+  "avg_hba1c_diabetes": 4.92,
+  "avg_bmi": 28.86,
+  "avg_egfr": 81.34,
+  "hba1c_distribution": [
+    {
+      "bucket": "< 6.5%",
+      "patient_count": 76
+    },
+    {
+      "bucket": "6.5% - 8.0%",
+      "patient_count": 28
+    }
+  ],
+  "bp_by_cohort": [
+    {
+      "cohort": "Diabetes",
+      "with_bp": 158,
+      "controlled": 125,
+      "pct_controlled": 79.11
+    },
+    {
+      "cohort": "Hypertension",
+      "with_bp": 222,
+      "controlled": 158,
+      "pct_controlled": 71.17
+    }
+  ]
+}

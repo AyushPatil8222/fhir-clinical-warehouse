@@ -1,0 +1,1 @@
+{"resourceType":"MedicationRequest","id":"mr-1","status":"active","intent":"order","medicationCodeableConcept":{"coding":[{"system":"http://www.nlm.nih.gov/research/umls/rxnorm","code":"860975","display":"Metformin"}]},"subject":{"reference":"Patient/p-readmit"},"encounter":{"reference":"Encounter/enc-r1"},"authoredOn":"2024-01-02T10:00:00Z"}

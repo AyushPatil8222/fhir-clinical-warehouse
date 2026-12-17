@@ -1,0 +1,44 @@
+version: 2
+
+models:
+  - name: stg_patients
+    description: "Staged FHIR Patient demographics and deceased status from Silver Parquet."
+    columns:
+      - name: patient_id
+        tests: [unique, not_null]
+  - name: stg_organizations
+    description: "Staged FHIR Organization (hospital/clinic) records from Silver Parquet."
+    columns:
+      - name: organization_id
+        tests: [unique, not_null]
+  - name: stg_practitioners
+    description: "Staged FHIR Practitioner records with NPI from Silver Parquet."
+    columns:
+      - name: practitioner_id
+        tests: [unique, not_null]
+  - name: stg_encounters
+    description: "Staged FHIR Encounter events from Silver Parquet."
+    columns:
+      - name: encounter_id
+        tests: [unique, not_null]
+  - name: stg_observations
+    description: "Staged FHIR Observation records (with component[] flattened) from Silver Parquet."
+    tests:
+      - dbt_utils.unique_combination_of_columns:
+          arguments:
+            combination_of_columns: [observation_id, component_index]
+  - name: stg_conditions
+    description: "Staged FHIR Condition diagnoses from Silver Parquet."
+    columns:
+      - name: condition_id
+        tests: [unique, not_null]
+  - name: stg_medication_requests
+    description: "Staged FHIR MedicationRequest orders from Silver Parquet."
+    columns:
+      - name: medication_request_id
+        tests: [unique, not_null]
+  - name: stg_procedures
+    description: "Staged FHIR Procedure records from Silver Parquet."
+    columns:
+      - name: procedure_id
+        tests: [unique, not_null]

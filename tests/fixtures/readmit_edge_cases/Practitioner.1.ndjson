@@ -1,0 +1,1 @@
+{"resourceType":"Practitioner","id":"prac-a","gender":"female","name":[{"given":["Alice"],"family":"Smith"}],"identifier":[{"system":"http://hl7.org/fhir/sid/us-npi","value":"1111111111"}]}

@@ -1,0 +1,2 @@
+{"resourceType":"Condition","id":"cond-1","code":{"coding":[{"system":"http://snomed.info/sct","code":"44054006","display":"Diabetes mellitus type 2"}]},"subject":{"reference":"Patient/p-readmit"},"encounter":{"reference":"Encounter/enc-r1"},"onsetDateTime":"2024-01-01T10:00:00Z"}
+{"resourceType":"Condition","id":"cond-prediab","code":{"coding":[{"system":"http://snomed.info/sct","code":"714628002","display":"Prediabetes"}]},"subject":{"reference":"Patient/p-censored"},"encounter":{"reference":"Encounter/enc-c1"},"onsetDateTime":"2024-06-15T10:00:00Z"}

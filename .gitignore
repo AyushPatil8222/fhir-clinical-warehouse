@@ -1,0 +1,27 @@
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+
+# Downloaded tools (Synthea jar, portable JDK if used)
+tools/
+
+# Generated data (never commit > 5 MB; keep cloud_sample/ and tests/fixtures/ tracked)
+data/bronze/
+data/silver/
+data/noisy_bronze/
+data/noisy_silver/
+data/gold/warehouse.duckdb*
+data/gold/parquet/
+!data/gold/cloud_sample/
+
+# dbt artifacts
+dbt/target/
+dbt/dbt_packages/
+dbt/logs/
+
+# OS / IDE
+.DS_Store
+Thumbs.db

@@ -1,0 +1,41 @@
+{
+  "group_by": "age_band",
+  "items": [
+    {
+      "group": "<18",
+      "eligible_discharges": 27,
+      "readmissions_30d": 0,
+      "readmit_rate_pct": 0.0
+    },
+    {
+      "group": "18-34",
+      "eligible_discharges": 69,
+      "readmissions_30d": 0,
+      "readmit_rate_pct": 0.0
+    },
+    {
+      "group": "35-49",
+      "eligible_discharges": 156,
+      "readmissions_30d": 0,
+      "readmit_rate_pct": 0.0
+    },
+    {
+      "group": "50-64",
+      "eligible_discharges": 255,
+      "readmissions_30d": 6,
+      "readmit_rate_pct": 2.35
+    },
+    {
+      "group": "65-79",
+      "eligible_discharges": 247,
+      "readmissions_30d": 17,
+      "readmit_rate_pct": 6.88
+    },
+    {
+      "group": "80+",
+      "eligible_discharges": 152,
+      "readmissions_30d": 3,
+      "readmit_rate_pct": 1.97
+    }
+  ]
+}

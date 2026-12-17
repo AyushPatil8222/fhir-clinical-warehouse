@@ -1,0 +1,2 @@
+{"resourceType":"Organization","id":"org-a","name":"Hospital A","identifier":[{"value":"org-a"}]}
+{"resourceType":"Organization","id":"org-b","name":"Hospital B","identifier":[{"value":"org-b"}]}

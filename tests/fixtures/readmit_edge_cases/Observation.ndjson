@@ -1,0 +1,1 @@
+{"resourceType":"Observation","id":"obs-1","status":"final","code":{"coding":[{"system":"http://loinc.org","code":"4548-4","display":"HbA1c"}]},"subject":{"reference":"Patient/p-readmit"},"encounter":{"reference":"Encounter/enc-r1"},"effectiveDateTime":"2024-01-02T09:00:00Z","valueQuantity":{"value":8.5,"unit":"%"}}
